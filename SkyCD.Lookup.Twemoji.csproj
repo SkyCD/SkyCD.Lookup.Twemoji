@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+    <Authors>SkyCD contributors</Authors>
+    <Description>Lookup of Twemoji artwork by Unicode sequence or Iconify name.</Description>
+    <RepositoryUrl>https://github.com/SkyCD/SkyCD.Lookup.Twemoji</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT AND CC-BY-4.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <DefaultItemExcludes>$(DefaultItemExcludes);upstream/**;tools/**;tests/**</DefaultItemExcludes>
+    <TwemojiSource>$(MSBuildProjectDirectory)/upstream/icon-sets/json/twemoji.json</TwemojiSource>
+    <TwemojiExtractor>$(MSBuildProjectDirectory)/tools/ExtractTwemojiCharacters.cs</TwemojiExtractor>
+    <TwemojiMap>$(BaseIntermediateOutputPath)twemoji/TwemojiCharacters.json</TwemojiMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="IconifyBundle.Twemoji" Version="0.3.1" />
+    <EmbeddedResource Include="$(TwemojiMap)" LogicalName="SkyCD.Lookup.Twemoji.TwemojiCharacters.json" />
+    <None Update="README.md;LICENSE;THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Target Name="RequireTwemojiSource" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(TwemojiSource)')" Text="The Twemoji source is missing. Run git submodule update --init." />
+  </Target>
+  <Target Name="ExtractTwemojiMap" BeforeTargets="PrepareForBuild"
+          DependsOnTargets="RequireTwemojiSource"
+          Inputs="$(TwemojiSource);$(TwemojiExtractor)" Outputs="$(TwemojiMap)">
+    <Exec Command="dotnet run --file &quot;$(TwemojiExtractor)&quot; -- &quot;$(TwemojiSource)&quot; &quot;$(TwemojiMap)&quot;" />
+  </Target>
+</Project>

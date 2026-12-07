@@ -1,0 +1,3 @@
+[submodule "upstream/icon-sets"]
+	path = upstream/icon-sets
+	url = https://github.com/iconify/icon-sets.git
