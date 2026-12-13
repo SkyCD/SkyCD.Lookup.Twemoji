@@ -22,15 +22,14 @@ The build extracts the upstream `chars` object into an embedded resource. Applic
 
 ## Rendering in Avalonia
 
-Install `SkyCD.Lookup.Twemoji.Avalonia` from the same feed. It includes the lookup
-package as a dependency and returns cached Avalonia images in the artwork's
-original colors. You can assign the result to an Avalonia `Image.Source`.
+Use [SkyCD.Avalonia.Imaging](https://github.com/SkyCD/SkyCD.Avalonia.Imaging)
+to turn an icon's SVG into an Avalonia image:
 
 ```csharp
+using SkyCD.Imaging;
 using SkyCD.Lookup.Twemoji;
-using SkyCD.Lookup.Twemoji.Avalonia;
 
 image.Source = TwemojiAssetCatalog.FindByEmoji("🌐") is { } icon
-    ? ArtworkRenderer.Render(icon)
+    ? ArtworkRenderer.GetOrLoad(icon.Prefix, icon.Name, () => ArtworkRenderer.LoadSvg(icon.Svg))
     : null;
 ```
