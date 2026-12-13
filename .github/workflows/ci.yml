@@ -19,20 +19,13 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet restore tests/SkyCD.Lookup.Twemoji.Tests --locked-mode
-      - run: dotnet restore tests/SkyCD.Lookup.Twemoji.Avalonia.Tests --locked-mode
       - run: dotnet format --verify-no-changes --no-restore --verbosity minimal
       - run: dotnet format tests/SkyCD.Lookup.Twemoji.Tests/SkyCD.Lookup.Twemoji.Tests.csproj --verify-no-changes --no-restore --verbosity minimal
-      - run: dotnet format Avalonia/SkyCD.Lookup.Twemoji.Avalonia.csproj --verify-no-changes --no-restore --verbosity minimal
-      - run: dotnet format tests/SkyCD.Lookup.Twemoji.Avalonia.Tests/SkyCD.Lookup.Twemoji.Avalonia.Tests.csproj --verify-no-changes --no-restore --verbosity minimal
-      - run: dotnet test tests/SkyCD.Lookup.Twemoji.Avalonia.Tests -c Release --no-restore
       - run: dotnet test tests/SkyCD.Lookup.Twemoji.Tests -c Release --no-restore
       - run: dotnet pack -c Release --no-restore -o artifacts
-      - run: dotnet pack Avalonia/SkyCD.Lookup.Twemoji.Avalonia.csproj -c Release --no-restore -o artifacts
       - name: Verify release tag
         if: github.ref_type == 'tag'
-        run: |
-          test "$GITHUB_REF_NAME" = "v$(dotnet msbuild -getProperty:PackageVersion)"
-          test "$GITHUB_REF_NAME" = "v$(dotnet msbuild Avalonia/SkyCD.Lookup.Twemoji.Avalonia.csproj -getProperty:PackageVersion)"
+        run: test "$GITHUB_REF_NAME" = "v$(dotnet msbuild -getProperty:PackageVersion)"
       - uses: actions/upload-artifact@v7
         if: github.ref_type == 'tag'
         with:
@@ -57,7 +50,4 @@ jobs:
       - name: Publish to GitHub Packages
         env:
           NUGET_API_KEY: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          for package in artifacts/*.nupkg; do
-            dotnet nuget push "$package" --source https://nuget.pkg.github.com/SkyCD/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
-          done
+        run: dotnet nuget push artifacts/*.nupkg --source https://nuget.pkg.github.com/SkyCD/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
