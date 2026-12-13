@@ -6,9 +6,9 @@ using Xunit;
 
 namespace SkyCD.Lookup.Twemoji.Avalonia.Tests;
 
-public sealed class TwemojiArtworkTests
+public sealed class ArtworkRendererTests
 {
-    static TwemojiArtworkTests()
+    static ArtworkRendererTests()
     {
         var builder = AppBuilder.Configure<Application>()
             .UseStandardRuntimePlatformSubsystem()
@@ -26,7 +26,7 @@ public sealed class TwemojiArtworkTests
             <ellipse fill="#dd2e44" cx="10" cy="20" rx="4" ry="6"/>
             """, 36, 40);
 
-        var image = Assert.IsType<DrawingImage>(TwemojiArtwork.Render(icon));
+        var image = Assert.IsType<DrawingImage>(ArtworkRenderer.Render(icon));
         var drawing = Assert.IsType<DrawingGroup>(image.Drawing);
 
         Assert.Equal(new Size(36, 40), image.Size);
@@ -42,15 +42,18 @@ public sealed class TwemojiArtworkTests
     {
         var icon = TwemojiAssetCatalog.FindByEmoji("🌐")!.Value;
         var loadCount = 0;
-        var image = TwemojiArtwork.Render(icon.Name, () =>
+        var image = ArtworkRenderer.Render(icon.Name, () =>
         {
             loadCount++;
             return icon;
         });
 
         Assert.IsType<DrawingImage>(image);
+        Assert.Same(image, ArtworkRenderer.Render(icon));
+#pragma warning disable CS0618
         Assert.Same(image, TwemojiArtwork.Render(icon));
-        Assert.Same(image, TwemojiArtwork.Render(icon.Name, () => throw new System.InvalidOperationException()));
+#pragma warning restore CS0618
+        Assert.Same(image, ArtworkRenderer.Render(icon.Name, () => throw new System.InvalidOperationException()));
         Assert.Equal(1, loadCount);
     }
 
@@ -62,11 +65,11 @@ public sealed class TwemojiArtworkTests
     public void ComplexArtworkUsesCachedSvgFallback(string name, string body)
     {
         var icon = new Icon("twemoji", $"fallback-{name}", body, 36, 36);
-        var image = Assert.IsType<SvgImage>(TwemojiArtwork.Render(icon));
+        var image = Assert.IsType<SvgImage>(ArtworkRenderer.Render(icon));
 
         Assert.NotNull(image.Source);
         Assert.Equal(new Size(36, 36), image.Size);
-        Assert.Same(image, TwemojiArtwork.Render(icon));
+        Assert.Same(image, ArtworkRenderer.Render(icon));
     }
 
     private static void AssertFill(Drawing layer, Color color)
