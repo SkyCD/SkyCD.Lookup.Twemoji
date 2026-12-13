@@ -31,6 +31,6 @@ using SkyCD.Lookup.Twemoji;
 using SkyCD.Lookup.Twemoji.Avalonia;
 
 image.Source = TwemojiAssetCatalog.FindByEmoji("🌐") is { } icon
-    ? TwemojiArtwork.Render(icon)
+    ? ArtworkRenderer.Render(icon)
     : null;
 ```
