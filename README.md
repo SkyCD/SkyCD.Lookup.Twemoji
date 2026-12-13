@@ -19,3 +19,18 @@ dotnet build
 ```
 
 The build extracts the upstream `chars` object into an embedded resource. Applications consuming the NuGet package need only the package and its NuGet dependencies.
+
+## Rendering in Avalonia
+
+Install `SkyCD.Lookup.Twemoji.Avalonia` from the same feed. It includes the lookup
+package as a dependency and returns cached Avalonia images in the artwork's
+original colors. You can assign the result to an Avalonia `Image.Source`.
+
+```csharp
+using SkyCD.Lookup.Twemoji;
+using SkyCD.Lookup.Twemoji.Avalonia;
+
+image.Source = TwemojiAssetCatalog.FindByEmoji("🌐") is { } icon
+    ? TwemojiArtwork.Render(icon)
+    : null;
+```
