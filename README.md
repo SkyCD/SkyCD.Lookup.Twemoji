@@ -117,7 +117,7 @@ publish job pushes it to the SkyCD feed.
 - New NuGet dependencies must pass the SkyCD license gate: permissive licenses only, with GPL, LGPL, AGPL, SSPL-1.0
   and CC-BY-NC rejected (<https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>).
 
-The code is MIT per `LICENSE`, packed as the combined expression `MIT AND CC-BY-4.0`; the artwork terms are below.
+The package declares the combined expression `MIT AND CC-BY-4.0`; the artwork terms are below.
 
 ## Third-party licenses
 
