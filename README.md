@@ -23,16 +23,13 @@ through `Lazy` on first use, so every later lookup is a dictionary read.
 
 ## Installation
 
-### From the SkyCD NuGet feed
+### From NuGet.org
 
-The package is published to GitHub Packages, not to nuget.org. GitHub Packages needs a token with the
-`read:packages` scope even for public packages; with several feeds, bind the token to the SkyCD feed with package
-source mapping rather than global credentials.
-
-```powershell
-dotnet nuget add source https://nuget.pkg.github.com/SkyCD/index.json --name skycd
-dotnet add package SkyCD.Lookup.Twemoji --version 0.1.2
+```sh
+dotnet add package SkyCD.Lookup.Twemoji --version 0.1.3
 ```
+
+The package is published through NuGet.org Trusted Publishing.
 
 ### From source
 
@@ -85,7 +82,7 @@ What a caller needs to know:
 ## Testing & Quality
 
 The `Lookup package` workflow (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main` on a single
-`ubuntu-latest` runner with the .NET SDK version it pins, in this order:
+Linux, Windows and macOS ARM64 runners with the .NET SDK version it pins, in this order:
 
 ```sh
 git submodule update --init --depth 1
@@ -96,13 +93,13 @@ dotnet test tests/SkyCD.Lookup.Twemoji.Tests -c Release --no-restore
 dotnet pack -c Release --no-restore -o artifacts
 ```
 
-There is no solution file and no OS matrix, so the commands point at the root project and the test project. Both
+There is no solution file, so the commands point at the root project and the test project. Both
 commit a `packages.lock.json` and set `RestorePackagesWithLockFile`, which is why CI restores with `--locked-mode`.
 The root project declares its own `TargetFramework` and `Nullable`, and its only package reference is
 `IconifyBundle.Twemoji` 0.3.1 with the transitive `IconifyBundle` 0.3.1 in that lock file. Tests are xUnit
 (`xunit` 2.9.3, `Microsoft.NET.Test.Sdk` 18.11.0): one theory over four emoji/name pairs and one fact for misses. On
 a `v*` tag the workflow checks that the tag equals the project's `PackageVersion`, uploads the `.nupkg`, and a
-publish job pushes it to the SkyCD feed.
+publish job pushes it to NuGet.org using Trusted Publishing.
 
 ## Contributing
 
