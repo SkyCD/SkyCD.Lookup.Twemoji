@@ -111,8 +111,6 @@ publish job pushes it to NuGet.org using Trusted Publishing.
 - Pull requests target `main`, start with `Fixes #<issue-number>: <issue title>`, and list the local commands you ran
   from Testing & Quality.
 - Before committing, run `dotnet format --verify-no-changes` on the root project and on the test project, as CI does.
-- New NuGet dependencies must pass the SkyCD license gate: permissive licenses only, with GPL, LGPL, AGPL, SSPL-1.0
-  and CC-BY-NC rejected (<https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>).
 
 The package declares the combined expression `MIT AND CC-BY-4.0`; the artwork terms are below.
 
