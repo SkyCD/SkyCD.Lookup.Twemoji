@@ -15,11 +15,11 @@ console program or a service.
 ## Why this library?
 
 The artwork ships inside the package. The build embeds a Unicode-to-name map extracted from the upstream
-[Iconify](https://github.com/iconify/icon-sets) Twemoji collection (`tools/ExtractTwemojiCharacters.cs`), and the icon
+[Iconify](https://github.com/iconify/icon-sets) Twemoji collection (tools/ExtractTwemojiCharacters.cs), and the icon
 bodies come from the [IconifyBundle.Twemoji](https://github.com/Papyrine/IconifyBundle) package, which is the only
 direct dependency, so a lookup never goes online. Nothing pulls in Avalonia or WinForms: a lookup returns icon data and
-the calling application draws it. `TwemojiAssetCatalog` is the only entry point, and its two backing dictionaries load
-through `Lazy` on first use, so every later lookup is a dictionary read.
+the calling application draws it. TwemojiAssetCatalog is the only entry point, and its two backing dictionaries load
+through Lazy on first use, so every later lookup is a dictionary read.
 
 ## Installation
 
@@ -49,7 +49,7 @@ it, nor any other part of this repository.
 
 ## Usage
 
-`TwemojiAssetCatalog` answers two questions.
+TwemojiAssetCatalog answers two questions.
 
 ```csharp
 using SkyCD.Lookup.Twemoji;
@@ -58,7 +58,7 @@ var globe = TwemojiAssetCatalog.FindByEmoji("🌐");
 var satellite = TwemojiAssetCatalog.FindByName("satellite");
 ```
 
-Each lookup returns an `IconifyBundle.Icon` when the pack contains the artwork, or `null` when it does not. The icon
+Each lookup returns an IconifyBundle.Icon when the pack contains the artwork, or null when it does not. The icon
 carries the pack prefix, the artwork name, the SVG body and the intrinsic size:
 
 ```csharp
@@ -71,9 +71,9 @@ if (globe is { } icon)
 
 What a caller needs to know:
 
-- A miss returns `null`; neither method throws for an unknown emoji or name.
-- `FindByEmoji` matches the exact rune sequence first, then retries with the emoji presentation selector U+FE0F
-  removed, so `"🛰️"` and `"🛰"` find the same artwork, and joined sequences such as `"👩‍💻"` are found too.
+- A miss returns null; neither method throws for an unknown emoji or name.
+- FindByEmoji matches the exact rune sequence first, then retries with the emoji presentation selector U+FE0F
+  removed, so "🛰️" and "🛰" find the same artwork, and joined sequences such as "👩‍💻" are found too.
 - The two methods return equal values for the same artwork, and the first call loads and caches both the character
   map and the artwork.
 - Rendering is the caller's job; this package only returns the icon. The Avalonia renderer retired in issue #4 has
@@ -81,7 +81,7 @@ What a caller needs to know:
 
 ## Testing & Quality
 
-The `Lookup package` workflow (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main` on a single
+The Lookup package workflow (.github/workflows/ci.yml) runs on pull requests and pushes to main on a single
 Linux, Windows and macOS ARM64 runners with the .NET SDK version it pins, in this order:
 
 ```sh
@@ -94,36 +94,36 @@ dotnet pack -c Release --no-restore -o artifacts
 ```
 
 There is no solution file, so the commands point at the root project and the test project. Both
-commit a `packages.lock.json` and set `RestorePackagesWithLockFile`, which is why CI restores with `--locked-mode`.
-The root project declares its own `TargetFramework` and `Nullable`, and its only package reference is
-`IconifyBundle.Twemoji` 0.3.1 with the transitive `IconifyBundle` 0.3.1 in that lock file. Tests are xUnit
-(`xunit` 2.9.3, `Microsoft.NET.Test.Sdk` 18.11.0): one theory over four emoji/name pairs and one fact for misses. On
-a `v*` tag the workflow checks that the tag equals the project's `PackageVersion`, uploads the `.nupkg`, and a
+commit a packages.lock.json and set RestorePackagesWithLockFile, which is why CI restores with --locked-mode.
+The root project declares its own TargetFramework and Nullable, and its only package reference is
+IconifyBundle.Twemoji 0.3.1 with the transitive IconifyBundle 0.3.1 in that lock file. Tests are xUnit
+(xunit 2.9.3, Microsoft.NET.Test.Sdk 18.11.0): one theory over four emoji/name pairs and one fact for misses. On
+a v\* tag the workflow checks that the tag equals the project's PackageVersion, uploads the .nupkg, and a
 publish job pushes it to NuGet.org using Trusted Publishing.
 
 ## Contributing
 
 - Report a bug at <https://github.com/SkyCD/SkyCD.Lookup.Twemoji/issues/new> with the package version, your OS, and a
   minimal repro; for symptoms inside the SkyCD application, file against <https://github.com/SkyCD/SkyCD/issues>.
-- To fix something, open an issue first when none covers it, then branch from `main` as `<issue>-<short-slug>` and
+- To fix something, open an issue first when none covers it, then branch from main as \<issue\>-\<short-slug\> and
   keep one issue per branch.
-- Commit messages begin with the issue number in brackets, for example `[12] Cache the artwork map per pack`.
-- Pull requests target `main`, start with `Fixes #<issue-number>: <issue title>`, and list the local commands you ran
+- Commit messages begin with the issue number in brackets, for example \[12\] Cache the artwork map per pack.
+- Pull requests target main, start with Fixes #\<issue-number\>: \<issue title\>, and list the local commands you ran
   from Testing & Quality.
-- Before committing, run `dotnet format --verify-no-changes` on the root project and on the test project, as CI does.
+- Before committing, run dotnet format --verify-no-changes on the root project and on the test project, as CI does.
 
-The package declares the combined expression `MIT AND CC-BY-4.0`; the artwork terms are below.
+The package declares the combined expression MIT AND CC-BY-4.0; the artwork terms are below.
 
 ## Third-party licenses
 
 | Component | Role here | License | Upstream |
 | --- | --- | --- | --- |
 | [Twemoji](https://github.com/twitter/twemoji) | the artwork the pack ships | CC BY 4.0 | twitter/twemoji |
-| [Iconify icon-sets](https://github.com/iconify/icon-sets) | the `twemoji` collection: artwork data and the Unicode-to-name map | CC BY 4.0 | iconify/icon-sets |
+| [Iconify icon-sets](https://github.com/iconify/icon-sets) | the twemoji collection: artwork data and the Unicode-to-name map | CC BY 4.0 | iconify/icon-sets |
 | [IconifyBundle](https://github.com/Papyrine/IconifyBundle) | the runtime that reads the packed icons, and the pack carrying them | MIT for the runtime, CC BY 4.0 for the pack | Papyrine/IconifyBundle |
 
 Icons are Twemoji artwork, copyright Twitter, under CC BY 4.0, which requires attribution: this README and the
-`THIRD-PARTY-NOTICES.md` shipped in the package give it, and anyone redistributing the artwork carries the same
+THIRD-PARTY-NOTICES.md shipped in the package give it, and anyone redistributing the artwork carries the same
 notice. Upstream licenses its code MIT and its graphics CC-BY 4.0; only the graphics and the derived map reach this
-package. `iconify/icon-sets` has no repository-wide license, so the CC BY 4.0 strings come from that collection's own
-`info.license` block and from each package manifest.
+package. iconify/icon-sets has no repository-wide license, so the CC BY 4.0 strings come from that collection's own
+info.license block and from each package manifest.
