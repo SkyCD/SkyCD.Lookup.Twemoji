@@ -26,7 +26,7 @@ through Lazy on first use, so every later lookup is a dictionary read.
 ### From NuGet.org
 
 ```sh
-dotnet add package SkyCD.Lookup.Twemoji --version 0.1.3
+dotnet add package SkyCD.Lookup.Twemoji --version 0.2.0
 ```
 
 The package is published through NuGet.org Trusted Publishing.
